@@ -176,6 +176,10 @@ Open [`demo/index.html`](demo/index.html) locally — no server required, double
   <img src="assets/preview-components.png" alt="GuoUI 3.0 component gallery page" width="100%">
 </p>
 
+<p align="center">
+  <img src="assets/preview-components-full.png" alt="GuoUI 3.0 component gallery full page" width="100%">
+</p>
+
 **GitHub Pages**: the root `index.html` redirects to `demo/`; in Settings → Pages choose the `main` branch root to publish the live demo. The demo also supports light/dark switching and mobile layouts.
 
 ## Browser Support

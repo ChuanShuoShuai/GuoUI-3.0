@@ -176,6 +176,10 @@
   <img src="assets/preview-components.png" alt="GuoUI 3.0 组件一览页面" width="100%">
 </p>
 
+<p align="center">
+  <img src="assets/preview-components-full.png" alt="GuoUI 3.0 组件一览完整长图" width="100%">
+</p>
+
 **GitHub Pages**：仓库根目录的 `index.html` 会自动跳转到 `demo/`，在仓库 Settings → Pages 中选择 `main` 分支根目录即可获得在线演示。Demo 也支持浅色 / 深色切换与移动端布局。
 
 ## 浏览器支持
