@@ -99,7 +99,7 @@
 <span class="guo-avatar guo-avatar--lg"><img src="avatar.jpg" alt="头像"></span>
 ```
 
-内联 SVG 推荐属性：`viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`。`.guo-icon-pill` 内 SVG 自动 14px，`.guo-icon-tile` 内自动 52%。
+内联 SVG 推荐属性：`viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`。`.guo-icon-pill` 内 SVG 自动 14px，`.guo-icon-tile` 内自动 52%。图标磁贴、头像与 Logo 均不使用外阴影 / 投影，保持扁平渐变。
 
 ## 3. 按钮
 
@@ -122,7 +122,7 @@
 <a class="guo-btn guo-btn--gradient guo-btn--pill" href="/subscribe">订阅</a>
 ```
 
-默认高 38px、圆角 10px、字重 600；所有变体保留 `:focus-visible` 强调色轮廓。悬停只改变背景 / 边框 / 滤镜亮度，不位移。
+默认高 38px、圆角 10px、字重 600；所有变体保留 `:focus-visible` 强调色轮廓。悬停只改变背景 / 边框 / 滤镜亮度，不位移。按钮统一不使用投影或彩色发光，仅通过底色、描边与亮度区分层级。
 
 ## 4. 表单控件
 

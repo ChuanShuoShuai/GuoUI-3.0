@@ -78,6 +78,8 @@ Never introduce a second accent. Build every accent tier with `color-mix()` from
 
 **Progressive blur (`.guo-topblur`)**: height from `--guo-topblur-h` (default 64px). Its three `<span>` children are 100% / 70% / 42% tall with `blur(14px)` / `blur(8px)` / `blur(3px)` and bottom-fading transparent masks; no background overlay.
 
+**Elevation rule**: shadows belong to containers such as cards, panels, search bars, menus, and modals only. Icon tiles, avatars, logo marks, buttons, and checked controls use no outer drop shadows or colored glows (input focus rings are an accessibility state and stay).
+
 ## 4. Typography
 
 - Sans stack: `--guo-font-sans` (system UI: SF Pro / Segoe UI / PingFang SC / Microsoft YaHei, etc.)

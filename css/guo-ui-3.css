@@ -375,7 +375,7 @@ body.guo-body ::-webkit-scrollbar-track,
     line-height: 1;
     color: #fff;
     background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 78%, #fff), color-mix(in srgb, var(--guo-accent) 88%, #10265c));
-    box-shadow: 0 8px 18px color-mix(in srgb, var(--guo-accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    box-shadow: none;
 }
 
 .guo-icon-tile > svg {
@@ -403,7 +403,7 @@ body.guo-body ::-webkit-scrollbar-track,
     font-weight: 700;
     color: #fff;
     background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 78%, #fff), color-mix(in srgb, var(--guo-accent) 88%, #10265c));
-    box-shadow: 0 8px 18px color-mix(in srgb, var(--guo-accent) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    box-shadow: none;
     overflow: hidden;
     user-select: none;
 }
@@ -480,7 +480,7 @@ body.guo-body ::-webkit-scrollbar-track,
 .guo-btn--primary {
     color: var(--guo-accent-contrast);
     background-color: var(--guo-accent);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--guo-accent) 28%, transparent);
+    box-shadow: none;
 }
 
 .guo-btn--primary:hover {
@@ -491,20 +491,19 @@ body.guo-body ::-webkit-scrollbar-track,
 .guo-btn--gradient {
     color: #fff;
     background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 82%, #fff), var(--guo-accent));
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--guo-accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    box-shadow: none;
 }
 
 .guo-btn--gradient:hover {
     background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 82%, #fff), var(--guo-accent));
     filter: brightness(1.06);
-    box-shadow: 0 5px 14px color-mix(in srgb, var(--guo-accent) 38%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .guo-btn--glass {
     background-color: var(--guo-glass-bg);
     background-image: var(--guo-glass-gradient);
     border-color: var(--guo-glass-border);
-    box-shadow: var(--guo-shadow-sm), inset 0 1px 0 var(--guo-glass-highlight);
+    box-shadow: none;
     -webkit-backdrop-filter: blur(18px) saturate(150%);
     backdrop-filter: blur(18px) saturate(150%);
 }
@@ -766,7 +765,7 @@ body.guo-body ::-webkit-scrollbar-track,
 .guo-checkbox:checked {
     border-color: var(--guo-accent);
     background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 84%, #fff), var(--guo-accent));
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--guo-accent) 34%, transparent);
+    box-shadow: none;
 }
 
 .guo-checkbox:checked::after {
@@ -815,7 +814,7 @@ body.guo-body ::-webkit-scrollbar-track,
 .guo-radio:checked {
     border-color: var(--guo-accent);
     background: color-mix(in srgb, var(--guo-accent) 12%, transparent);
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--guo-accent) 26%, transparent);
+    box-shadow: none;
 }
 
 .guo-radio:checked::after {
@@ -1070,7 +1069,7 @@ body.guo-body ::-webkit-scrollbar-track,
     line-height: 1;
     color: #fff;
     background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 78%, #fff), color-mix(in srgb, var(--guo-accent) 88%, #10265c));
-    box-shadow: 0 6px 14px color-mix(in srgb, var(--guo-accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    box-shadow: none;
 }
 
 .guo-logo-mark > svg {

@@ -13,6 +13,7 @@ GuoUI 3.0 is a lightweight, restrained, open-source UI standard for personal blo
 - **Single accent color**: default `#187aff` (`--guo-accent`). Active states use an accent 12%–15% tint with an 18%–22% inner ring; hover uses a 10%–14% tint. Override the CSS variables to rebrand.
 - **Radius scale**: 24px primary cards, 18px compact panels, 15px callouts and menus, 10–12px controls, 999px pills.
 - **Restrained motion**: transition only color, background, border, shadow, and opacity (160–300ms). Never add hover lifts, scaling, or rotation. Always respect `prefers-reduced-motion`.
+- **Flat icons & buttons**: icon tiles, avatars, logo marks, and buttons use no colored drop shadows — rely on fills, gradients, and borders; reserve shadows for cards, panels, menus, and overlays.
 - **Zero dependencies**: pure CSS plus optional vanilla JS. No external fonts, icon fonts, or frameworks; draw icons with inline SVG.
 
 ## When to Use
@@ -75,6 +76,7 @@ Full markup: `references/components.md`.
 
 - Don't mix multiple accent colors or flood the page with high-saturation gradients.
 - Don't add hover translate, scale, or rotation animations to buttons or cards.
+- Don't add colored drop shadows or outer glows to icon tiles, avatars, logo marks, or buttons; reserve shadows for cards, panels, menus, and overlays.
 - Don't hard-code white/black backgrounds or fixed text colors; use tokens so dark mode works.
 - Don't pull in external fonts, icon fonts, UI frameworks, or CDNs; use inline SVG icons with `stroke="currentColor"`.
 - Don't mix in private selectors from host projects or other systems; this library uses only the `.guo-*` prefix and is an independent standard.
@@ -87,6 +89,7 @@ Full markup: `references/components.md`.
 - [ ] Every interactive control is keyboard reachable with a visible focus ring
 - [ ] Custom CSS uses only `--guo-*` tokens, no stray magic colors
 - [ ] No decorative hover lift / scale animations anywhere
+- [ ] Icon tiles, avatars, logo marks, and buttons have no outer drop shadows or colored glows
 - [ ] Delivery explains file layout and how to preview locally
 
 ## Reference Files

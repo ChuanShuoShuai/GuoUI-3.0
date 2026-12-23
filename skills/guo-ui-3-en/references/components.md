@@ -99,7 +99,7 @@ Notes: card padding is 24px; `--interactive:hover` only transitions the border t
 <span class="guo-avatar guo-avatar--lg"><img src="avatar.jpg" alt="Avatar"></span>
 ```
 
-Recommended inline SVG attributes: `viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`. SVGs inside `.guo-icon-pill` scale to 14px; inside `.guo-icon-tile` they scale to 52%.
+Recommended inline SVG attributes: `viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`. SVGs inside `.guo-icon-pill` scale to 14px; inside `.guo-icon-tile` they scale to 52%. Icon tiles, avatars, and logo marks use no outer shadows — keep them flat with their gradient fills.
 
 ## 3. Buttons
 
@@ -122,7 +122,7 @@ Recommended inline SVG attributes: `viewBox="0 0 24 24" fill="none" stroke="curr
 <a class="guo-btn guo-btn--gradient guo-btn--pill" href="/subscribe">Subscribe</a>
 ```
 
-Default height 38px, radius 10px, weight 600; every variant keeps an accent `:focus-visible` outline. Hover changes only background / border / brightness filter — no movement.
+Default height 38px, radius 10px, weight 600; every variant keeps an accent `:focus-visible` outline. Hover changes only background / border / brightness filter — no movement. Buttons never use drop shadows or colored glows; hierarchy comes from fills, borders, and brightness only.
 
 ## 4. Form Controls
 
