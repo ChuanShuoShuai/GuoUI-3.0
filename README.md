@@ -173,10 +173,6 @@
 | [`demo/components.html`](demo/components.html) | 组件一览：令牌色板与圆角、按钮、表单、导航 / 菜单 / 胶囊 / 分段、图标与卡片、排版与提示条、Toast / 模态框、渐进模糊与环境柔光 |
 
 <p align="center">
-  <img src="assets/preview-components.png" alt="GuoUI 3.0 组件一览页面" width="100%">
-</p>
-
-<p align="center">
   <img src="assets/preview-components-full.png" alt="GuoUI 3.0 组件一览完整长图" width="100%">
 </p>
 
