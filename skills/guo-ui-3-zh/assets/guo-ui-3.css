@@ -1,0 +1,1733 @@
+/* ============================================================
+   GuoUI 3.0 · Soft Glass Visual Standard
+   GuoUI 3.0 · 柔和毛玻璃视觉标准（独立开源版，零依赖）
+   ------------------------------------------------------------
+   - Standalone CSS kit for personal blogs, homepages & content sites
+   - Light / dark themes via CSS tokens + html[data-guo-theme]
+   - Motion principle: color / background / border / opacity only,
+     no decorative hover lift or scale animations
+   - License: MIT
+   - Version: 3.0.0
+   ============================================================ */
+
+/* ============================================================
+   1. Design Tokens / 设计令牌
+   ============================================================ */
+:root {
+    color-scheme: light;
+
+    /* Brand / 强调色 */
+    --guo-accent: #187aff;
+    --guo-accent-hover: #0066dd;
+    --guo-accent-contrast: #ffffff;
+
+    /* Text / 文字 */
+    --guo-text: #1a1a1a;
+    --guo-text-secondary: #666666;
+
+    /* Glass surfaces / 毛玻璃表面 */
+    --guo-glass-bg: rgba(255, 255, 255, 0.46);
+    --guo-glass-gradient: linear-gradient(155deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.18) 46%, rgba(255, 255, 255, 0.30));
+    --guo-glass-border: rgba(255, 255, 255, 0.62);
+    --guo-glass-highlight: rgba(255, 255, 255, 0.62);
+    --guo-glass-shadow: 0 12px 30px rgba(15, 23, 42, 0.13);
+    --guo-blur: 28px;
+    --guo-saturate: 160%;
+
+    /* Elevation / 阴影层级 */
+    --guo-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --guo-shadow-float: 0 6px 20px rgba(15, 23, 42, 0.10);
+    --guo-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+    --guo-shadow-lg: 0 12px 36px rgba(15, 23, 42, 0.20);
+
+    /* Radius scale / 圆角梯度 */
+    --guo-radius-xs: 8px;
+    --guo-radius-sm: 10px;
+    --guo-radius-md: 12px;
+    --guo-radius-lg: 15px;
+    --guo-radius-xl: 18px;
+    --guo-radius-2xl: 24px;
+    --guo-radius-pill: 999px;
+
+    /* Typography / 字体 */
+    --guo-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    --guo-font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+
+    /* Motion / 动效 */
+    --guo-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --guo-dur-fast: 0.16s;
+    --guo-dur: 0.2s;
+    --guo-dur-slow: 0.3s;
+
+    /* Overlay surfaces / 浮层表面 */
+    --guo-menu-bg: rgba(255, 255, 255, 0.78);
+    --guo-modal-bg: rgba(255, 255, 255, 0.86);
+
+    /* Ambient page background / 环境背景 */
+    --guo-page-bg: #eef3fc;
+    --guo-page-image:
+        radial-gradient(56rem 38rem at 10% 6%, color-mix(in srgb, var(--guo-accent) 22%, transparent), transparent 62%),
+        radial-gradient(46rem 34rem at 92% 10%, rgba(244, 114, 182, 0.14), transparent 64%),
+        radial-gradient(52rem 40rem at 84% 92%, rgba(129, 140, 248, 0.18), transparent 62%),
+        radial-gradient(40rem 30rem at 4% 96%, rgba(52, 211, 153, 0.12), transparent 64%);
+}
+
+/* Dark tokens / 深色令牌 */
+:root[data-guo-theme="dark"] {
+    color-scheme: dark;
+    --guo-text: #e8e8ec;
+    --guo-text-secondary: rgba(255, 255, 255, 0.62);
+    --guo-glass-bg: rgba(30, 30, 36, 0.46);
+    --guo-glass-gradient: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.06));
+    --guo-glass-border: rgba(255, 255, 255, 0.14);
+    --guo-glass-highlight: rgba(255, 255, 255, 0.10);
+    --guo-glass-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+    --guo-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
+    --guo-shadow-float: 0 6px 20px rgba(0, 0, 0, 0.35);
+    --guo-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+    --guo-shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.50);
+    --guo-menu-bg: rgba(30, 30, 36, 0.86);
+    --guo-modal-bg: rgba(28, 28, 34, 0.88);
+    --guo-page-bg: #0d1017;
+    --guo-page-image:
+        radial-gradient(56rem 38rem at 10% 6%, color-mix(in srgb, var(--guo-accent) 18%, transparent), transparent 62%),
+        radial-gradient(46rem 34rem at 92% 10%, rgba(244, 114, 182, 0.08), transparent 64%),
+        radial-gradient(52rem 40rem at 84% 92%, rgba(129, 140, 248, 0.12), transparent 62%),
+        radial-gradient(40rem 30rem at 4% 96%, rgba(52, 211, 153, 0.07), transparent 64%);
+}
+
+/* Follow system preference when no explicit theme is set */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-guo-theme="light"]) {
+        color-scheme: dark;
+        --guo-text: #e8e8ec;
+        --guo-text-secondary: rgba(255, 255, 255, 0.62);
+        --guo-glass-bg: rgba(30, 30, 36, 0.46);
+        --guo-glass-gradient: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.06));
+        --guo-glass-border: rgba(255, 255, 255, 0.14);
+        --guo-glass-highlight: rgba(255, 255, 255, 0.10);
+        --guo-glass-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+        --guo-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
+        --guo-shadow-float: 0 6px 20px rgba(0, 0, 0, 0.35);
+        --guo-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+        --guo-shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.50);
+        --guo-menu-bg: rgba(30, 30, 36, 0.86);
+        --guo-modal-bg: rgba(28, 28, 34, 0.88);
+        --guo-page-bg: #0d1017;
+        --guo-page-image:
+            radial-gradient(56rem 38rem at 10% 6%, color-mix(in srgb, var(--guo-accent) 18%, transparent), transparent 62%),
+            radial-gradient(46rem 34rem at 92% 10%, rgba(244, 114, 182, 0.08), transparent 64%),
+            radial-gradient(52rem 40rem at 84% 92%, rgba(129, 140, 248, 0.12), transparent 62%),
+            radial-gradient(40rem 30rem at 4% 96%, rgba(52, 211, 153, 0.07), transparent 64%);
+    }
+}
+
+/* ============================================================
+   2. Base / 基础
+   ============================================================ */
+.guo-body,
+.guo-body *,
+.guo-body *::before,
+.guo-body *::after {
+    box-sizing: border-box;
+}
+
+body.guo-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--guo-font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--guo-text);
+    background-color: var(--guo-page-bg);
+    background-image: var(--guo-page-image);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color var(--guo-dur-slow) ease, color var(--guo-dur-slow) ease;
+}
+
+body.guo-body ::selection {
+    background: color-mix(in srgb, var(--guo-accent) 28%, transparent);
+}
+
+/* Thin pill scrollbars / 细胶囊滚动条 */
+body.guo-body ::-webkit-scrollbar,
+.guo-scroll::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+body.guo-body ::-webkit-scrollbar-thumb,
+.guo-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--guo-text) 20%, transparent);
+    border: 2px solid transparent;
+    border-radius: var(--guo-radius-pill);
+    background-clip: content-box;
+}
+
+body.guo-body ::-webkit-scrollbar-thumb:hover,
+.guo-scroll::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--guo-accent) 65%, transparent);
+    background-clip: content-box;
+}
+
+body.guo-body ::-webkit-scrollbar-track,
+.guo-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.guo-container {
+    width: min(1120px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.guo-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Typography helpers / 排版工具 */
+.guo-title-xl {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--guo-text);
+}
+
+.guo-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--guo-text);
+}
+
+.guo-subtitle {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--guo-text-secondary);
+}
+
+.guo-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: var(--guo-radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--guo-accent);
+    background: color-mix(in srgb, var(--guo-accent) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-accent) 18%, transparent);
+}
+
+.guo-muted {
+    color: var(--guo-text-secondary);
+}
+
+.guo-mono {
+    font-family: var(--guo-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.guo-link {
+    color: var(--guo-accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--guo-accent) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: color var(--guo-dur) ease, text-decoration-color var(--guo-dur) ease;
+}
+
+.guo-link:hover {
+    color: var(--guo-accent-hover);
+    text-decoration-color: currentColor;
+}
+
+.guo-divider {
+    height: 1px;
+    margin: 16px 0;
+    border: none;
+    background: color-mix(in srgb, var(--guo-text) 10%, transparent);
+}
+
+/* ============================================================
+   3. Glass Surfaces & Cards / 毛玻璃表面与卡片
+   ============================================================ */
+.guo-glass {
+    background-color: var(--guo-glass-bg);
+    background-image: var(--guo-glass-gradient);
+    border: 1px solid var(--guo-glass-border);
+    box-shadow: var(--guo-glass-shadow), inset 0 1px 0 var(--guo-glass-highlight);
+    -webkit-backdrop-filter: blur(var(--guo-blur)) saturate(var(--guo-saturate));
+    backdrop-filter: blur(var(--guo-blur)) saturate(var(--guo-saturate));
+}
+
+.guo-card {
+    position: relative;
+    padding: 24px;
+    border-radius: var(--guo-radius-2xl);
+    color: var(--guo-text);
+    background-color: var(--guo-glass-bg);
+    background-image: var(--guo-glass-gradient);
+    border: 1px solid var(--guo-glass-border);
+    box-shadow: var(--guo-glass-shadow), inset 0 1px 0 var(--guo-glass-highlight);
+    -webkit-backdrop-filter: blur(var(--guo-blur)) saturate(var(--guo-saturate));
+    backdrop-filter: blur(var(--guo-blur)) saturate(var(--guo-saturate));
+}
+
+/* Compact nested panel (radius 18px, subtle shadow) */
+.guo-card--compact {
+    padding: 18px 20px;
+    border-radius: var(--guo-radius-xl);
+    box-shadow: var(--guo-shadow-sm), inset 0 1px 0 var(--guo-glass-highlight);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+}
+
+.guo-card--flush {
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Interactive card: border glow only, no lift / scale */
+.guo-card--interactive {
+    transition: border-color var(--guo-dur) ease, box-shadow var(--guo-dur) ease, background-color var(--guo-dur) ease;
+}
+
+.guo-card--interactive:hover {
+    border-color: color-mix(in srgb, var(--guo-accent) 40%, transparent);
+    box-shadow: var(--guo-shadow-md), inset 0 1px 0 var(--guo-glass-highlight);
+}
+
+.guo-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.guo-card__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--guo-text);
+}
+
+.guo-card__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--guo-text-secondary);
+}
+
+/* Small accent pill for card / widget headers / 标题图标胶囊底 */
+.guo-icon-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    font-size: 12px;
+    color: var(--guo-accent);
+    background: color-mix(in srgb, var(--guo-accent) 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-accent) 18%, transparent);
+}
+
+.guo-icon-pill > svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Gradient accent tile (weather / feature icon) / 渐变强调色磁贴 */
+.guo-icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--guo-radius-lg);
+    font-size: 22px;
+    line-height: 1;
+    color: #fff;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 78%, #fff), color-mix(in srgb, var(--guo-accent) 88%, #10265c));
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--guo-accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.guo-icon-tile > svg {
+    width: 52%;
+    height: 52%;
+}
+
+.guo-icon-tile--sm {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--guo-radius-md);
+    font-size: 16px;
+}
+
+/* Avatar / 头像 */
+.guo-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--guo-radius-xl);
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 78%, #fff), color-mix(in srgb, var(--guo-accent) 88%, #10265c));
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--guo-accent) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+    user-select: none;
+}
+
+.guo-avatar > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.guo-avatar--sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.guo-avatar--lg {
+    width: 76px;
+    height: 76px;
+    border-radius: 24px;
+    font-size: 28px;
+}
+
+/* ============================================================
+   4. Buttons / 按钮
+   ============================================================ */
+.guo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--guo-radius-sm);
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--guo-text);
+    background-color: color-mix(in srgb, var(--guo-text) 6%, transparent);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--guo-dur) ease, color var(--guo-dur) ease, border-color var(--guo-dur) ease, box-shadow var(--guo-dur) ease, filter var(--guo-dur) ease, opacity var(--guo-dur) ease;
+}
+
+.guo-btn > svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.guo-btn:hover {
+    background-color: color-mix(in srgb, var(--guo-text) 10%, transparent);
+}
+
+.guo-btn:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--guo-accent) 55%, transparent);
+    outline-offset: 2px;
+}
+
+.guo-btn:disabled,
+.guo-btn[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.guo-btn--primary {
+    color: var(--guo-accent-contrast);
+    background-color: var(--guo-accent);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--guo-accent) 28%, transparent);
+}
+
+.guo-btn--primary:hover {
+    background-color: var(--guo-accent-hover);
+}
+
+/* Gradient accent button / 渐变强调按钮 */
+.guo-btn--gradient {
+    color: #fff;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 82%, #fff), var(--guo-accent));
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--guo-accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.guo-btn--gradient:hover {
+    background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 82%, #fff), var(--guo-accent));
+    filter: brightness(1.06);
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--guo-accent) 38%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.guo-btn--glass {
+    background-color: var(--guo-glass-bg);
+    background-image: var(--guo-glass-gradient);
+    border-color: var(--guo-glass-border);
+    box-shadow: var(--guo-shadow-sm), inset 0 1px 0 var(--guo-glass-highlight);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+}
+
+.guo-btn--glass:hover {
+    background-color: var(--guo-glass-bg);
+    background-image: var(--guo-glass-gradient);
+    border-color: color-mix(in srgb, var(--guo-accent) 40%, transparent);
+}
+
+.guo-btn--outline {
+    color: var(--guo-accent);
+    background-color: transparent;
+    border-color: color-mix(in srgb, var(--guo-accent) 55%, transparent);
+}
+
+.guo-btn--outline:hover {
+    background-color: color-mix(in srgb, var(--guo-accent) 12%, transparent);
+    border-color: var(--guo-accent);
+}
+
+.guo-btn--ghost {
+    color: var(--guo-text-secondary);
+    background-color: transparent;
+}
+
+.guo-btn--ghost:hover {
+    color: var(--guo-accent);
+    background-color: color-mix(in srgb, var(--guo-accent) 10%, transparent);
+}
+
+.guo-btn--danger {
+    color: #ff5a5f;
+    background-color: transparent;
+}
+
+.guo-btn--danger:hover {
+    color: #ff5a5f;
+    background-color: rgba(255, 90, 95, 0.14);
+}
+
+.guo-btn--sm {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 12.5px;
+}
+
+.guo-btn--sm > svg {
+    width: 14px;
+    height: 14px;
+}
+
+.guo-btn--lg {
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-size: 14.5px;
+}
+
+.guo-btn--icon {
+    width: 38px;
+    padding: 0;
+}
+
+.guo-btn--icon.guo-btn--sm {
+    width: 32px;
+}
+
+.guo-btn--pill {
+    border-radius: var(--guo-radius-pill);
+}
+
+/* ============================================================
+   5. Forms / 表单
+   ============================================================ */
+.guo-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.guo-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--guo-text);
+}
+
+.guo-hint {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--guo-text-secondary);
+}
+
+.guo-input,
+.guo-textarea,
+.guo-select {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--guo-text);
+    background-color: color-mix(in srgb, var(--guo-text) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--guo-text) 10%, transparent);
+    border-radius: 11px;
+    outline: none;
+    transition: border-color var(--guo-dur) ease, box-shadow var(--guo-dur) ease, background-color var(--guo-dur) ease;
+}
+
+.guo-input::placeholder,
+.guo-textarea::placeholder {
+    color: color-mix(in srgb, var(--guo-text) 45%, transparent);
+}
+
+.guo-input:hover,
+.guo-textarea:hover,
+.guo-select:hover {
+    border-color: color-mix(in srgb, var(--guo-text) 18%, transparent);
+}
+
+.guo-input:focus,
+.guo-textarea:focus,
+.guo-select:focus {
+    border-color: color-mix(in srgb, var(--guo-accent) 60%, transparent);
+    background-color: color-mix(in srgb, var(--guo-text) 3%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--guo-accent) 14%, transparent);
+}
+
+.guo-textarea {
+    height: auto;
+    min-height: 96px;
+    padding: 10px 12px;
+    line-height: 1.65;
+    resize: vertical;
+}
+
+.guo-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 34px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+}
+
+/* Glass search bar / 毛玻璃搜索栏 */
+.guo-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 7px 7px 16px;
+    border-radius: 20px;
+    background-color: var(--guo-glass-bg);
+    background-image: var(--guo-glass-gradient);
+    border: 1px solid var(--guo-glass-border);
+    box-shadow: var(--guo-shadow-float), inset 0 1px 0 var(--guo-glass-highlight);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+    backdrop-filter: blur(30px) saturate(160%);
+    transition: border-color var(--guo-dur) ease, box-shadow var(--guo-dur) ease, background-color var(--guo-dur-slow) ease;
+}
+
+.guo-search:focus-within {
+    border-color: color-mix(in srgb, var(--guo-accent) 55%, transparent);
+    box-shadow: var(--guo-shadow-md), 0 0 0 4px color-mix(in srgb, var(--guo-accent) 14%, transparent), inset 0 1px 0 var(--guo-glass-highlight);
+}
+
+.guo-search__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: color-mix(in srgb, var(--guo-text) 45%, transparent);
+}
+
+.guo-search__icon > svg {
+    width: 17px;
+    height: 17px;
+}
+
+.guo-search__input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--guo-text);
+}
+
+.guo-search__input::placeholder {
+    color: color-mix(in srgb, var(--guo-text) 45%, transparent);
+}
+
+.guo-search__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    background: var(--guo-accent);
+    cursor: pointer;
+    transition: background-color var(--guo-dur) ease;
+}
+
+.guo-search__btn:hover {
+    background: var(--guo-accent-hover);
+}
+
+.guo-search__btn:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--guo-accent) 55%, transparent);
+    outline-offset: 2px;
+}
+
+.guo-search__btn > svg {
+    width: 16px;
+    height: 16px;
+}
+
+.guo-search__btn > i {
+    font-size: 14px;
+}
+
+/* Checkbox / 复选框 */
+.guo-checkbox {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border-radius: 6px;
+    border: 1.5px solid color-mix(in srgb, var(--guo-text) 28%, transparent);
+    background: color-mix(in srgb, #fff 45%, transparent);
+    cursor: pointer;
+    vertical-align: middle;
+    transition: background-color var(--guo-dur) ease, border-color var(--guo-dur) ease, box-shadow var(--guo-dur) ease;
+}
+
+:root[data-guo-theme="dark"] .guo-checkbox {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.26);
+}
+
+.guo-checkbox:hover {
+    border-color: var(--guo-accent);
+}
+
+.guo-checkbox:checked {
+    border-color: var(--guo-accent);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 84%, #fff), var(--guo-accent));
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--guo-accent) 34%, transparent);
+}
+
+.guo-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.guo-checkbox:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--guo-accent) 42%, transparent);
+    outline-offset: 2px;
+}
+
+/* Radio / 单选框 */
+.guo-radio {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--guo-text) 28%, transparent);
+    background: color-mix(in srgb, #fff 45%, transparent);
+    cursor: pointer;
+    vertical-align: middle;
+    transition: background-color var(--guo-dur) ease, border-color var(--guo-dur) ease, box-shadow var(--guo-dur) ease;
+}
+
+:root[data-guo-theme="dark"] .guo-radio {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.26);
+}
+
+.guo-radio:hover {
+    border-color: var(--guo-accent);
+}
+
+.guo-radio:checked {
+    border-color: var(--guo-accent);
+    background: color-mix(in srgb, var(--guo-accent) 12%, transparent);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--guo-accent) 26%, transparent);
+}
+
+.guo-radio:checked::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--guo-accent);
+    transform: translate(-50%, -50%);
+}
+
+.guo-radio:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--guo-accent) 42%, transparent);
+    outline-offset: 2px;
+}
+
+/* Switch / 开关 */
+.guo-switch {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 48px;
+    height: 26px;
+    cursor: pointer;
+}
+
+.guo-switch > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.guo-switch__slider {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--guo-radius-pill);
+    background-color: rgba(120, 120, 128, 0.28);
+    transition: background-color 0.25s ease;
+}
+
+.guo-switch__slider::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    bottom: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+}
+
+.guo-switch > input:checked + .guo-switch__slider {
+    background-color: var(--guo-accent);
+}
+
+.guo-switch > input:checked + .guo-switch__slider::before {
+    transform: translateX(22px);
+}
+
+.guo-switch > input:focus-visible + .guo-switch__slider {
+    outline: 2px solid color-mix(in srgb, var(--guo-accent) 45%, transparent);
+    outline-offset: 2px;
+}
+
+:root[data-guo-theme="dark"] .guo-switch__slider {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Chips / Tags / Badges / 标签与徽章 */
+.guo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--guo-radius-pill);
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--guo-text-secondary);
+    background: color-mix(in srgb, var(--guo-text) 5%, transparent);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--guo-dur) ease, color var(--guo-dur) ease, box-shadow var(--guo-dur) ease;
+}
+
+.guo-chip:hover {
+    color: var(--guo-text);
+    background: color-mix(in srgb, var(--guo-text) 8%, transparent);
+}
+
+.guo-chip.is-active,
+.guo-chip[aria-pressed="true"],
+.guo-chip[aria-selected="true"] {
+    color: var(--guo-accent);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--guo-accent) 13%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-accent) 22%, transparent);
+}
+
+.guo-chip:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--guo-accent) 45%, transparent);
+    outline-offset: 2px;
+}
+
+.guo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: var(--guo-radius-pill);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--guo-accent);
+    background: color-mix(in srgb, var(--guo-accent) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-accent) 18%, transparent);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.guo-tag--neutral {
+    color: color-mix(in srgb, var(--guo-text) 60%, transparent);
+    background: color-mix(in srgb, var(--guo-text) 5%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-text) 8%, transparent);
+}
+
+.guo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: var(--guo-radius-pill);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--guo-accent);
+    background: color-mix(in srgb, var(--guo-accent) 15%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-accent) 20%, transparent);
+    font-variant-numeric: tabular-nums;
+}
+
+.guo-badge--neutral {
+    color: var(--guo-text-secondary);
+    background: color-mix(in srgb, var(--guo-text) 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-text) 8%, transparent);
+}
+
+/* Segmented control / 分段选择 */
+.guo-segment {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--guo-radius-pill);
+    background: color-mix(in srgb, var(--guo-text) 5%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-text) 6%, transparent);
+}
+
+.guo-segment__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 13px;
+    border: none;
+    border-radius: var(--guo-radius-pill);
+    background: transparent;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--guo-text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--guo-dur) ease, color var(--guo-dur) ease, box-shadow var(--guo-dur) ease;
+}
+
+.guo-segment__item:hover {
+    color: var(--guo-text);
+}
+
+.guo-segment__item.is-active,
+.guo-segment__item[aria-selected="true"] {
+    color: var(--guo-accent);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--guo-accent) 13%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-accent) 22%, transparent);
+}
+
+.guo-segment__item:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--guo-accent) 45%, transparent);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   6. Navigation & Menus / 导航与菜单
+   ============================================================ */
+.guo-navbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 20px;
+    color: var(--guo-text);
+    background-color: var(--guo-glass-bg);
+    background-image: var(--guo-glass-gradient);
+    border: 1px solid var(--guo-glass-border);
+    box-shadow: var(--guo-shadow-md), inset 0 1px 0 var(--guo-glass-highlight);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    backdrop-filter: blur(28px) saturate(160%);
+}
+
+.guo-navbar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 6px 2px 2px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--guo-text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.guo-logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--guo-accent) 78%, #fff), color-mix(in srgb, var(--guo-accent) 88%, #10265c));
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--guo-accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.guo-logo-mark > svg {
+    width: 17px;
+    height: 17px;
+}
+
+.guo-navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+}
+
+.guo-navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.guo-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: var(--guo-radius-md);
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--guo-text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--guo-dur) ease, color var(--guo-dur) ease, box-shadow var(--guo-dur) ease;
+}
+
+.guo-nav-link > svg {
+    width: 15px;
+    height: 15px;
+}
+
+.guo-nav-link:hover {
+    color: var(--guo-text);
+    background: color-mix(in srgb, var(--guo-accent) 10%, transparent);
+}
+
+.guo-nav-link.is-active,
+.guo-nav-link[aria-current="page"] {
+    color: var(--guo-accent);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--guo-accent) 13%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--guo-accent) 22%, transparent);
+}
+
+.guo-nav-link:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--guo-accent) 45%, transparent);
+    outline-offset: 2px;
+}
+
+/* Dropdown / context menu / 下拉与右键菜单 */
+.guo-menu {
+    min-width: 184px;
+    padding: 6px;
+    border-radius: var(--guo-radius-lg);
+    border: 1px solid var(--guo-glass-border);
+    background-color: var(--guo-menu-bg);
+    box-shadow: var(--guo-shadow-md);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    backdrop-filter: blur(28px) saturate(160%);
+}
+
+.guo-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--guo-text);
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.guo-menu__item > svg {
+    width: 15px;
+    height: 15px;
+    color: color-mix(in srgb, var(--guo-text) 55%, transparent);
+}
+
+.guo-menu__item:hover {
+    background: color-mix(in srgb, var(--guo-accent) 14%, transparent);
+}
+
+.guo-menu__item--danger {
+    color: #ff5a5f;
+}
+
+.guo-menu__item--danger:hover {
+    background: rgba(255, 90, 95, 0.14);
+}
+
+.guo-menu__divider {
+    height: 1px;
+    margin: 5px 8px;
+    background: color-mix(in srgb, var(--guo-text) 10%, transparent);
+}
+
+/* ============================================================
+   7. Content & Prose / 文章内容与排版
+   ============================================================ */
+.guo-prose {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--guo-text);
+    word-break: break-word;
+}
+
+.guo-prose > :first-child {
+    margin-top: 0;
+}
+
+.guo-prose > :last-child {
+    margin-bottom: 0;
+}
+
+.guo-prose h1,
+.guo-prose h2,
+.guo-prose h3,
+.guo-prose h4 {
+    margin: 1.8em 0 0.7em;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--guo-text);
+}
+
+.guo-prose h1 {
+    font-size: 1.85rem;
+}
+
+.guo-prose h2 {
+    font-size: 1.5rem;
+}
+
+.guo-prose h3 {
+    font-size: 1.24rem;
+}
+
+.guo-prose h4 {
+    font-size: 1.06rem;
+}
+
+.guo-prose p {
+    margin: 0 0 1.15em;
+}
+
+.guo-prose a {
+    color: var(--guo-accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--guo-accent) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: color var(--guo-dur) ease, text-decoration-color var(--guo-dur) ease;
+}
+
+.guo-prose a:hover {
+    color: var(--guo-accent-hover);
+    text-decoration-color: currentColor;
+}
+
+.guo-prose strong {
+    font-weight: 650;
+}
+
+.guo-prose ul,
+.guo-prose ol {
+    margin: 0 0 1.15em;
+    padding-left: 1.35em;
+}
+
+.guo-prose li {
+    margin: 0.4em 0;
+}
+
+.guo-prose li::marker {
+    color: var(--guo-accent);
+}
+
+.guo-prose blockquote,
+.guo-quote {
+    margin: 1.4em 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--guo-accent);
+    border-radius: 0 14px 14px 0;
+    background: color-mix(in srgb, var(--guo-text) 4%, transparent);
+    color: var(--guo-text-secondary);
+}
+
+.guo-quote > :first-child {
+    margin-top: 0;
+}
+
+.guo-quote > :last-child {
+    margin-bottom: 0;
+}
+
+.guo-prose code,
+.guo-code-inline {
+    padding: 0.15em 0.42em;
+    border-radius: 6px;
+    font-family: var(--guo-font-mono);
+    font-size: 0.88em;
+    color: var(--guo-text);
+    background: color-mix(in srgb, var(--guo-text) 7%, transparent);
+}
+
+.guo-prose pre,
+.guo-code {
+    margin: 1.4em 0;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #1b1d26;
+    color: #e6e9f2;
+    font-family: var(--guo-font-mono);
+    font-size: 13px;
+    line-height: 1.7;
+    tab-size: 2;
+    overflow: auto;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+}
+
+.guo-prose pre code {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    white-space: pre;
+}
+
+.guo-prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.4em 0;
+    border-radius: var(--guo-radius-xl);
+    box-shadow: var(--guo-shadow-md);
+}
+
+.guo-prose hr {
+    height: 1px;
+    margin: 2em 0;
+    border: none;
+    background: color-mix(in srgb, var(--guo-text) 10%, transparent);
+}
+
+.guo-prose table {
+    width: 100%;
+    margin: 1.4em 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13.5px;
+    border: 1px solid color-mix(in srgb, var(--guo-text) 10%, transparent);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.guo-prose th,
+.guo-prose td {
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.guo-prose th {
+    font-weight: 600;
+    background: color-mix(in srgb, var(--guo-text) 4%, transparent);
+}
+
+.guo-prose td {
+    border-top: 1px solid color-mix(in srgb, var(--guo-text) 8%, transparent);
+}
+
+.guo-prose tbody tr {
+    transition: background-color var(--guo-dur) ease;
+}
+
+.guo-prose tbody tr:hover {
+    background: color-mix(in srgb, var(--guo-text) 3%, transparent);
+}
+
+/* Code block with copy bar / 带复制栏的代码块 */
+.guo-code-wrap {
+    position: relative;
+    margin: 1.4em 0;
+}
+
+.guo-code-wrap > .guo-code,
+.guo-code-wrap > pre {
+    margin: 0;
+    padding-top: 44px;
+}
+
+.guo-code-wrap__bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 36px;
+    padding: 0 10px 0 16px;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-family: var(--guo-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(230, 233, 242, 0.56);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.guo-code-wrap__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 9px;
+    border: none;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(230, 233, 242, 0.72);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color var(--guo-dur) ease, color var(--guo-dur) ease;
+}
+
+.guo-code-wrap__copy:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff;
+}
+
+.guo-code-wrap__copy > svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* Callout / 提示条 */
+.guo-callout {
+    --guo-callout-color: var(--guo-accent);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--guo-callout-color) 24%, transparent);
+    background: color-mix(in srgb, var(--guo-callout-color) 10%, transparent);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--guo-text);
+}
+
+.guo-callout--success {
+    --guo-callout-color: #28b463;
+}
+
+.guo-callout--warning {
+    --guo-callout-color: #e8912c;
+}
+
+.guo-callout--danger {
+    --guo-callout-color: #ff5a5f;
+}
+
+.guo-callout__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--guo-callout-color);
+}
+
+.guo-callout__icon > svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ============================================================
+   8. Feedback & Overlays / 反馈与浮层
+   ============================================================ */
+.guo-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 1200;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100vw - 32px);
+    padding: 12px 22px;
+    border-radius: var(--guo-radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(28, 28, 32, 0.68);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.guo-toast.is-visible,
+.guo-toast--show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.guo-toast > svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: color-mix(in srgb, var(--guo-accent) 65%, #fff);
+}
+
+/* Native <dialog> modal / 原生 dialog 弹窗 */
+dialog.guo-modal {
+    width: min(520px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    padding: 0;
+    border: 1px solid var(--guo-glass-border);
+    border-radius: 20px;
+    color: var(--guo-text);
+    background-color: var(--guo-modal-bg);
+    background-image: var(--guo-glass-gradient);
+    box-shadow: var(--guo-shadow-lg);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    backdrop-filter: blur(28px) saturate(160%);
+    overflow: hidden;
+}
+
+dialog.guo-modal::backdrop {
+    background: rgba(15, 23, 42, 0.28);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+:root[data-guo-theme="dark"] dialog.guo-modal::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+dialog.guo-modal[open] {
+    animation: guoFadeIn 0.22s ease;
+}
+
+@keyframes guoFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.guo-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04));
+    border-bottom: 1px solid color-mix(in srgb, var(--guo-text) 8%, transparent);
+}
+
+:root[data-guo-theme="dark"] .guo-modal__header {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+}
+
+.guo-modal__title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}
+
+.guo-modal__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--guo-text-secondary);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.guo-modal__close:hover {
+    background: color-mix(in srgb, var(--guo-text) 8%, transparent);
+    color: var(--guo-text);
+}
+
+.guo-modal__close > svg {
+    width: 15px;
+    height: 15px;
+}
+
+.guo-modal__body {
+    max-height: min(60vh, 480px);
+    padding: 18px 20px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--guo-text);
+}
+
+.guo-modal__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px 16px;
+}
+
+/* ============================================================
+   9. Signature Effects / 标志性效果
+   ============================================================ */
+
+/* Progressive top blur (iOS-like) — 3 nested <span> layers, height via --guo-topblur-h.
+   Add `.is-visible` on scroll or `.guo-topblur--always` to keep it visible.
+   顶栏渐进高斯模糊：3 层递减高度 + 渐变透明蒙版，无色无背景遮罩。 */
+.guo-topblur {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    z-index: 4;
+    height: var(--guo-topblur-h, 64px);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--guo-dur-slow) ease;
+}
+
+.guo-topblur.is-visible,
+.guo-topblur--always {
+    opacity: 1;
+}
+
+.guo-topblur > span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    width: 100%;
+    background: transparent;
+    pointer-events: none;
+}
+
+.guo-topblur > span:nth-child(1) {
+    height: 100%;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 28%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 28%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+}
+
+.guo-topblur > span:nth-child(2) {
+    height: 70%;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 52%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 52%, transparent 100%);
+}
+
+.guo-topblur > span:nth-child(3) {
+    height: 42%;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+}
+
+/* Ambient accent glow for cards / 卡片环境柔光（并入背景层，不产生溢出） */
+.guo-card--glow-tl {
+    background-image:
+        radial-gradient(circle 74px at calc(100% - 34px) 34px, color-mix(in srgb, var(--guo-accent) 24%, transparent) 0%, transparent 68%),
+        var(--guo-glass-gradient);
+}
+
+.guo-card--glow-bl {
+    background-image:
+        radial-gradient(circle 72px at 36px calc(100% - 28px), color-mix(in srgb, var(--guo-accent) 20%, transparent) 0%, transparent 70%),
+        var(--guo-glass-gradient);
+}
+
+/* ============================================================
+   10. Compatibility & Motion Preferences / 兼容与动效偏好
+   ============================================================ */
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+    .guo-glass,
+    .guo-card,
+    .guo-navbar,
+    .guo-search,
+    .guo-menu,
+    .guo-btn--glass,
+    dialog.guo-modal {
+        background-color: rgba(255, 255, 255, 0.9);
+    }
+
+    :root[data-guo-theme="dark"] .guo-glass,
+    :root[data-guo-theme="dark"] .guo-card,
+    :root[data-guo-theme="dark"] .guo-navbar,
+    :root[data-guo-theme="dark"] .guo-search,
+    :root[data-guo-theme="dark"] .guo-menu,
+    :root[data-guo-theme="dark"] .guo-btn--glass,
+    :root[data-guo-theme="dark"] dialog.guo-modal {
+        background-color: rgba(30, 30, 36, 0.94);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guo-body *,
+    .guo-body *::before,
+    .guo-body *::after,
+    .guo-toast,
+    .guo-topblur,
+    dialog.guo-modal[open] {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.guo-no-motion *,
+.guo-no-motion *::before,
+.guo-no-motion *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
